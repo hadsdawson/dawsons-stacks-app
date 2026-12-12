@@ -789,9 +789,10 @@ class _SmartScopeEditorScreenState extends State<SmartScopeEditorScreen> {
           onChanged: (list) => set(list.isEmpty ? null : list),
         );
       case ScopeInput.options:
+        final selected = (r.value is List ? (r.value as List).map((e) => '$e').toSet() : <String>{});
         final options = switch (r.field) {
           'format' => scopeBookFormats,
-          'readStatus' => bookOrbitReadStatuses,
+          'readStatus' => pickableReadStatuses(keep: selected),
           _ => _libraryNames,
         };
         String label(String o) => switch (r.field) {
@@ -799,7 +800,6 @@ class _SmartScopeEditorScreenState extends State<SmartScopeEditorScreen> {
               'readStatus' => readStatusLabel(l, o),
               _ => o,
             };
-        final selected = (r.value is List ? (r.value as List).map((e) => '$e').toSet() : <String>{});
         return Wrap(spacing: 6, runSpacing: 4, children: [
           for (final o in options)
             FilterChip(

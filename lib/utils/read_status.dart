@@ -16,6 +16,17 @@ const bookOrbitReadStatuses = [
   'not_interested',
 ];
 
+/// Statuses the fork leaves out of pickers and filters to save space
+/// (Hads never uses Skimmed). A book that already has one keeps it.
+const hiddenReadStatuses = {'skimmed'};
+
+/// [bookOrbitReadStatuses] to offer, without the hidden ones unless they
+/// are in [keep] (the book's status, or a filter already chosen).
+List<String> pickableReadStatuses({Iterable<String?> keep = const []}) => [
+      for (final s in bookOrbitReadStatuses)
+        if (!hiddenReadStatuses.contains(s) || keep.contains(s)) s,
+    ];
+
 String readStatusLabel(AppLocalizations l, String s) => switch (s) {
       'want_to_read' => l.readStatusWantToRead,
       'reading' => l.readStatusReading,

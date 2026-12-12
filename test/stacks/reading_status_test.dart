@@ -105,7 +105,7 @@ void main() {
     expect(seen[Brightness.light]!.computeLuminance(), lessThan(seen[Brightness.dark]!.computeLuminance()));
   });
 
-  testWidgets('the picker lists every status and returns the pick', (tester) async {
+  testWidgets('the picker lists every status but Skimmed and returns the pick', (tester) async {
     String? picked;
     await tester.pumpWidget(host(Builder(
       builder: (c) => TextButton(
@@ -116,7 +116,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     for (final s in bookOrbitReadStatuses) {
-      expect(find.byKey(ValueKey('read-status-option-$s'), skipOffstage: false), findsOneWidget);
+      expect(find.byKey(ValueKey('read-status-option-$s'), skipOffstage: false), s == 'skimmed' ? findsNothing : findsOneWidget);
     }
     expect(find.byIcon(SiteIcons.check), findsOneWidget);
     await tester.ensureVisible(find.text('Abandoned'));
@@ -124,6 +124,18 @@ void main() {
     await tester.tap(find.text('Abandoned'));
     await tester.pumpAndSettle();
     expect(picked, 'abandoned');
+  });
+
+  testWidgets('the picker still lists Skimmed for a skimmed book', (tester) async {
+    await tester.pumpWidget(host(Builder(
+      builder: (c) => TextButton(
+        onPressed: () => showReadStatusPicker(c, 'skimmed'),
+        child: const Text('open'),
+      ),
+    )));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('read-status-option-skimmed'), skipOffstage: false), findsOneWidget);
   });
 
   test('the Status button joins a saved button order up front', () async {

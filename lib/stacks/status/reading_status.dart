@@ -139,7 +139,7 @@ Future<String?> showReadStatusPicker(BuildContext context, String current) {
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
               child: Text(l.readStatusHint, style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
             ),
-            for (final s in bookOrbitReadStatuses)
+            for (final s in pickableReadStatuses(keep: [current]))
               ListTile(
                 key: ValueKey('read-status-option-$s'),
                 leading: Icon(readStatusIcon(s), color: s == current ? readStatusInk(ctx, s) : null),
