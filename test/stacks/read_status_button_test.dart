@@ -624,13 +624,11 @@ void main() {
     await pick(tester, 'On Hold');
     await open('reading');
     await pick(tester, 'Want to Read');
-    await open('read');
-    await pick(tester, 'Skimmed');
     await open('skimmed');
     await pick(tester, 'Finished');
 
     expect(steps, ['finish', 'unfinish', 'unfinish', 'unfinish', 'finish']);
-    expect(results, [null, 'reading', 'on_hold', null, 'want_to_read', 'skimmed', null]);
+    expect(results, [null, 'reading', 'on_hold', null, 'want_to_read', null]);
   });
 
   group('player button', () {

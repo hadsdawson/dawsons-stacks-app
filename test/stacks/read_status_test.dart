@@ -18,6 +18,21 @@ void main() {
     ]);
   });
 
+  test('pickers leave out Skimmed unless it is already in use', () {
+    expect(pickableReadStatuses(), [
+      'unread',
+      'want_to_read',
+      'reading',
+      'on_hold',
+      'rereading',
+      'read',
+      'abandoned',
+      'not_interested',
+    ]);
+    expect(pickableReadStatuses(keep: ['skimmed']), bookOrbitReadStatuses);
+    expect(pickableReadStatuses(keep: [null, 'read']), isNot(contains('skimmed')));
+  });
+
   test('labels use the fork wording', () {
     final l = AppLocalizationsEn();
     expect(bookOrbitReadStatuses.map((s) => readStatusLabel(l, s)).toList(), [

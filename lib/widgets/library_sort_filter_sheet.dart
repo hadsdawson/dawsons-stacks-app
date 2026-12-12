@@ -571,7 +571,9 @@ class _SortFilterSheetState extends State<SortFilterSheet> with SingleTickerProv
             label: l.readStatusTitle,
             icon: Icons.bookmark_rounded,
             filter: LibraryFilter.readStatus,
-            values: bookOrbitReadStatuses,
+            values: pickableReadStatuses(
+              keep: [if (widget.currentFilter == LibraryFilter.readStatus) widget.filterValue],
+            ),
             expanded: _readStatusExpanded,
             onToggle: () => setState(
               () => _readStatusExpanded = !_readStatusExpanded,
